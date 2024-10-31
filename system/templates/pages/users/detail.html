@@ -19,6 +19,9 @@
             {% if request.user.config.role.name == "Admin" %}
                 {% include 'components/cards/user/manage.html' %}
             {% endif %}
+            {% if request.user.config.role.name == "Admin" or request.user.config.role.name == "Moderator" %}
+                {% include 'components/cards/user/moderate.html' %}
+            {% endif %}
             {% include 'components/cards/legal.html' %}
         </main>
         {% include 'components/footer/system.html' with page="user_detail" %}
