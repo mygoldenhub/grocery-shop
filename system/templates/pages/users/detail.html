@@ -16,8 +16,11 @@
         {% include 'components/header/system.html' with icon_right="cog" icon_right_url="settings" %}
         <main>
             {% include 'components/cards/user/detail.html' %}
-            {% if request.user.configuser.role.name == "Admin" %}
+            {% if request.user.config.role.name == "Admin" %}
                 {% include 'components/cards/user/manage.html' %}
+            {% endif %}
+            {% if request.user.config.role.name == "Admin" or request.user.config.role.name == "Moderator" %}
+                {% include 'components/cards/user/moderate.html' %}
             {% endif %}
             {% include 'components/cards/legal.html' %}
         </main>
